@@ -30,3 +30,10 @@ Codex added the Tiptap formatting toolbar, editable title, save status, retry ac
 The dashboard link waits for pending saves. StarterKit’s bundled underline was disabled to avoid registering the explicit underline extension twice.
 Typecheck, lint, and all four Vitest tests passed. Two autosave tests cover debounce, write ordering, and retry.
 The interactive browser host was unavailable. A separate automated headless Chrome test exercised every toolbar control, reloaded a formatted document, retried a failed save, and returned to the dashboard with a pending title edit.
+
+## Checkpoint 4 — Sharing
+
+Codex added an owner-only share dialog and routes that list, grant, update, and remove access.
+The routes reuse the existing access resolver and write role changes in the authorization transaction.
+Typecheck, lint, and all eight tests passed, including four sharing route tests backed by temporary SQLite.
+A headless Chrome check used separate Alice and Bob sessions to verify editor access, downgrade to read-only, removal, and the recipient dashboard. It also captured the share dialog screenshot.

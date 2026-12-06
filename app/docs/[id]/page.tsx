@@ -1,9 +1,10 @@
 import { eq } from "drizzle-orm";
+import Sharing from "./sharing";
 import DocumentEditor from "./editor";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "../../../lib/session";
-import { canEdit, getAccess } from "../../../lib/access";
+import { canManage, canEdit, getAccess } from "../../../lib/access";
 import { db } from "../../../db/client";
 import { documents } from "../../../db/schema";
 
@@ -20,6 +21,7 @@ export default async function DocumentPage({ params }: PageProps<"/docs/[id]">) 
   if (!result) notFound();
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
+      {canManage(result.role) && <Sharing id={id} />}
       {canEdit(result.role) ? (
         <DocumentEditor key={id} id={id} initialTitle={result.doc.title} html={result.doc.contentHtml} />
       ) : (
