@@ -8,18 +8,20 @@ Use Node.js 24 LTS and npm. From the repository root, run:
 ```sh
 npm ci
 cp .env.example .env
+# Generate a signing key and replace SESSION_SECRET in .env with the output.
+openssl rand -hex 32
 npm run db:migrate
 npm run db:seed
 npm run dev
 ```
 
-Open http://localhost:3000. The scaffold currently displays the workspace landing page. Local data lives in `local.db`. Rerunning the seed preserves edits and sharing changes on existing documents.
+Open http://localhost:3000. Sign in with a demo account to open the protected workspace. Use Sign out to switch accounts. Local data lives in `local.db`. Rerunning the seed preserves edits and sharing changes on existing documents.
 
 ## Demo data
 
 The seed creates `alice@example.com`, `bob@example.com`, and `carol@example.com` with the demo password `team-demo-2026`. Alice owns **Project brief** (Bob can edit) and **Team handbook** (Carol can view). Bob owns **Meeting notes**.
 
-Login, document editing, sharing controls, and import are scheduled for later checkpoints. Planned import types are `.txt`, `.md`, and `.docx`.
+Document editing, sharing controls, and import are scheduled for later checkpoints. Planned import types are `.txt`, `.md`, and `.docx`.
 
 ## Checks
 
