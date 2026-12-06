@@ -3,6 +3,8 @@ A lightweight, full-stack document editor for creating, formatting, importing, a
 
 Open the [live demo](https://ajaia-collab-docs-seven.vercel.app). Sign in with any of the demo accounts below.
 
+Source code: [github.com/upratham/ajaia-collab-docs](https://github.com/upratham/ajaia-collab-docs)
+
 ## Local setup
 
 Use Node.js 24 LTS and npm. From the repository root, run:
