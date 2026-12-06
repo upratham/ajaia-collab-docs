@@ -7,3 +7,5 @@ Each document belongs to one user. A share links one document to one recipient a
 Documents store sanitized HTML so formatting can survive a reload. Concurrent edits will use last-write-wins. Real-time coediting and version history are outside the initial scope.
 
 Login checks a bcrypt password hash and issues a seven-day HS256 session token in an HTTP-only, SameSite=Lax cookie. Production also sets Secure. Protected pages and API handlers verify the signature and expiry, then load the user from SQLite. Logout clears the browser cookie.
+
+The dashboard and list API share a query for owned and explicitly shared documents. Individual reads, updates, and deletes resolve access through `lib/access.ts` within the same transaction as the operation. Requests for inaccessible documents return 404. A viewer attempting to rename or an editor attempting to delete receives 403.

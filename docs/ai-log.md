@@ -15,3 +15,11 @@ The local setup now requires a generated signing key because the scaffold placeh
 Typecheck, lint, and the existing SQLite seed test passed.
 Live HTTP checks covered all three demo accounts, cookie flags, workspace redirects, invalid credentials, and logout.
 The browser host was unavailable, so the form and button interactions still need a visual check.
+
+## Checkpoint 2 — Documents CRUD
+
+Codex implemented the owned and shared dashboard lists, document pages, and CRUD endpoints.
+Access checks moved into the shared module at this checkpoint because shared demo documents already require role enforcement.
+Typecheck, lint, and both SQLite tests passed, including owner, editor, viewer, absent share, and missing document cases.
+Live HTTP checks verified dashboard HTML, default title, rename, content persistence on reopen, deletion, and permission responses using all three accounts.
+The browser host was unavailable, so dashboard clicks and native rename/delete dialogs were not exercised.
