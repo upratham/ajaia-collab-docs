@@ -23,3 +23,10 @@ Access checks moved into the shared module at this checkpoint because shared dem
 Typecheck, lint, and both SQLite tests passed, including owner, editor, viewer, absent share, and missing document cases.
 Live HTTP checks verified dashboard HTML, default title, rename, content persistence on reopen, deletion, and permission responses using all three accounts.
 The browser host was unavailable, so dashboard clicks and native rename/delete dialogs were not exercised.
+
+## Checkpoint 3 — Editor
+
+Codex added the Tiptap formatting toolbar, editable title, save status, retry action, and autosave.
+The dashboard link waits for pending saves. StarterKit’s bundled underline was disabled to avoid registering the explicit underline extension twice.
+Typecheck, lint, and all four Vitest tests passed. Two autosave tests cover debounce, write ordering, and retry.
+The interactive browser host was unavailable. A separate automated headless Chrome test exercised every toolbar control, reloaded a formatted document, retried a failed save, and returned to the dashboard with a pending title edit.

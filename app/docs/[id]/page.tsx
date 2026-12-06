@@ -1,8 +1,9 @@
 import { eq } from "drizzle-orm";
+import DocumentEditor from "./editor";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "../../../lib/session";
-import { getAccess } from "../../../lib/access";
+import { canEdit, getAccess } from "../../../lib/access";
 import { db } from "../../../db/client";
 import { documents } from "../../../db/schema";
 
@@ -19,10 +20,16 @@ export default async function DocumentPage({ params }: PageProps<"/docs/[id]">) 
   if (!result) notFound();
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
-      <Link href="/" className="underline">Back to documents</Link>
-      <h1 className="mt-8 break-words text-3xl font-semibold">{result.doc.title}</h1>
-      {result.role === "viewer" && <p className="mt-2">Read-only access</p>}
-      <article className="mt-6" dangerouslySetInnerHTML={{ __html: result.doc.contentHtml }} />
+      {canEdit(result.role) ? (
+        <DocumentEditor key={id} id={id} initialTitle={result.doc.title} html={result.doc.contentHtml} />
+      ) : (
+        <>
+          <Link href="/" className="underline">Back to documents</Link>
+          <h1 className="mt-8 break-words text-3xl font-semibold">{result.doc.title}</h1>
+          <p className="mt-2">Read-only access</p>
+          <article className="document-body mt-6" dangerouslySetInnerHTML={{ __html: result.doc.contentHtml }} />
+        </>
+      )}
     </main>
   );
 }

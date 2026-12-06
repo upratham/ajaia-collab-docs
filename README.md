@@ -21,7 +21,7 @@ Open http://localhost:3000. Sign in with a demo account to open the protected wo
 
 The seed creates `alice@example.com`, `bob@example.com`, and `carol@example.com` with the demo password `team-demo-2026`. Alice owns **Project brief** (Bob can edit) and **Team handbook** (Carol can view). Bob owns **Meeting notes**.
 
-The dashboard separates owned and shared documents. Open a title to read it, use Rename for documents you can edit, or Delete for documents you own. New document opens a blank document. Rich-text editing, sharing controls, and import are scheduled for later checkpoints. Planned import types are `.txt`, `.md`, and `.docx`.
+The dashboard separates owned and shared documents. Open a title to read it, use Rename for documents you can edit, or Delete for documents you own. New document opens a blank document. Owners and editors can change the title and format the body with bold, italic, underline, three heading levels, and bulleted or numbered lists. Wait for Saved before closing the tab. If a save fails, use Retry save. Viewers see a read-only page. Sharing controls and import are scheduled for later checkpoints. Planned import types are `.txt`, `.md`, and `.docx`.
 
 ## Checks
 
