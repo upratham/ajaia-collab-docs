@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { listDocuments } from "../lib/documents";
 
 type Lists = Awaited<ReturnType<typeof listDocuments>>;
@@ -11,6 +11,32 @@ export default function Dashboard({ owned, shared }: Lists) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
+
+  async function importFile(file: File) {
+    setImporting(true);
+    setBusy(true);
+    setError("");
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const response = await fetch("/api/documents/import", { method: "POST", body });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error);
+        return;
+      }
+      router.push("/docs/" + data.id);
+      router.refresh();
+    } catch {
+      setError("Could not import the file. Try again.");
+    } finally {
+      setImporting(false);
+      setBusy(false);
+    }
+  }
 
   async function change(method: "POST" | "PATCH" | "DELETE", id = "", title?: string) {
     setBusy(true);
@@ -55,7 +81,18 @@ export default function Dashboard({ owned, shared }: Lists) {
 
   return (
     <>
-      <button disabled={busy} className="my-6 rounded bg-stone-900 px-4 py-2 text-white" onClick={() => change("POST")}>New document</button>
+      <div className="my-6 flex flex-wrap items-center gap-3">
+        <button disabled={busy} className="rounded bg-stone-900 px-4 py-2 text-white" onClick={() => change("POST")}>New document</button>
+        <button disabled={busy} aria-describedby="import-types" className="rounded border border-stone-300 px-4 py-2" onClick={() => fileInput.current?.click()}>
+          {importing ? "Importing…" : "Import file"}
+        </button>
+        <input hidden ref={fileInput} type="file" accept=".txt,.md,.docx" onChange={event => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) void importFile(file);
+        }} />
+        <span id="import-types" className="text-sm text-stone-600">.txt, .md, or .docx · Up to 2 MB</span>
+      </div>
       {error && <p role="alert" className="text-red-700">{error}</p>}
       <section><h2 className="text-xl font-semibold">My documents</h2>
         {owned.length ? <ul>{owned.map(row)}</ul> : <p>You haven’t created any documents yet.</p>}

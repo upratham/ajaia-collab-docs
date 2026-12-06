@@ -37,3 +37,10 @@ Codex added an owner-only share dialog and routes that list, grant, update, and 
 The routes reuse the existing access resolver and write role changes in the authorization transaction.
 Typecheck, lint, and all eight tests passed, including four sharing route tests backed by temporary SQLite.
 A headless Chrome check used separate Alice and Bob sessions to verify editor access, downgrade to read-only, removal, and the recipient dashboard. It also captured the share dialog screenshot.
+
+## Checkpoint 5 · Import
+
+Added a dashboard file picker and an authenticated multipart route for plain text, Markdown, and Word documents.
+Escaped plain text before sanitizing so text such as `<example>` survives import. Word conversion skips image data.
+Typecheck, lint, and all 15 tests passed. Route tests checked stored content and confirmed that rejected uploads created no rows in temporary SQLite.
+In Chrome, imported all three formats as Alice, edited each body, reloaded after autosave, and found each title on the dashboard. Checked the signed-out response and unsupported-file message, captured the import screenshot, and removed the verification documents.
