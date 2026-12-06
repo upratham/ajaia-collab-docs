@@ -1,0 +1,7 @@
+# Architecture
+
+Next.js App Router keeps the browser UI and future API routes in one TypeScript app. Drizzle defines the SQLite schema and generates versioned SQL migrations. The libSQL client opens a local file during development and can connect to Turso using the same schema.
+
+Each document belongs to one user. A share links one document to one recipient and records an editor or viewer role. The composite primary key permits one role per recipient and document. Deleting a document cascades to its shares.
+
+Documents store sanitized HTML so formatting can survive a reload. Concurrent edits will use last-write-wins. Real-time coediting and version history are outside the initial scope.
