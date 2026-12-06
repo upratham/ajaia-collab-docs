@@ -152,3 +152,5 @@
   .format-group button { min-width: var(--control); }
   .format-group + .format-group::before { display: none; }
 }
+
+.editor-actions { flex-wrap: wrap; justify-content: flex-end; }

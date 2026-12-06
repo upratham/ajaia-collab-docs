@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import "./editor.css";
 import Sharing from "./sharing";
 import DocumentEditor from "./editor";
+import ExportButton from "./export-button";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "../../../lib/session";
@@ -27,7 +28,9 @@ export default async function DocumentPage({ params }: PageProps<"/docs/[id]">) 
           sharing={canManage(result.role) && <Sharing id={id} />} />
       ) : (
         <>
-          <header className="editor-header"><Link href="/" className="underline">Back to documents</Link></header>
+          <header className="editor-header"><Link href="/" className="underline">Back to documents</Link>
+            <ExportButton title={result.doc.title} source={result.doc.contentHtml} />
+          </header>
           <div className="editor-container">
             <h1 className="editor-title break-words">{result.doc.title}</h1>
             <p className="editor-status">Read-only access</p>

@@ -12,5 +12,5 @@
 
 - Working locally and on the live demo. Create, rename, edit, reopen, and delete documents. Import `.txt`, `.md`, and `.docx` files up to 2 MB. Share with an existing user as an editor or viewer.
 - Verified persistence. A formatted document and its viewer share remained available after a fresh production deployment.
-- Incomplete. Markdown export, real-time coediting, comments, and revision history are outside the delivered feature set.
-- Next. Add Markdown export and an automated browser smoke test that exercises sharing and import.
+- Working locally. Owners, editors, and viewers can download the open document as Markdown. Production deployment of export is pending.
+- Remaining work. Real-time coediting, comments, and revision history.

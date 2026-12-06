@@ -51,4 +51,6 @@ See the [Turso quickstart](https://github.com/tursodatabase/turso-docs/blob/main
 
 ## Scope and next steps
 
-The editor supports document CRUD, rich text, file import, and sharing with editor and viewer roles. Concurrent saves use last-write-wins. Live coediting, comments, and revision history are outside the assessment scope. With another 2–4 hours, I would add Markdown export and a browser smoke test for the deployed sharing and import flows.
+Open a document and select **Export Markdown** to download its body as a `.md` file named after the document. Owners, editors, and viewers can export. The download includes edits currently visible in the editor, even while autosave is pending. Underline uses inline HTML (`<u>`) because Markdown has no native underline syntax.
+
+Markdown export is available locally. The live release supports document CRUD, rich text, file import, and sharing. Real-time coediting, comments, and revision history are pending. Concurrent saves currently use last-write-wins.

@@ -1,5 +1,6 @@
 "use client";
 
+import ExportButton from "./export-button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -82,6 +83,7 @@ export default function DocumentEditor({ id, initialTitle, html, sharing }: {
         <div className="editor-actions">
           <span role="status" className="editor-status" data-status={status}>{status}</span>
           {status === "Save failed" && <button onClick={() => save.flush()}>Retry save</button>}
+          <ExportButton title={title} source={editor} />
           {sharing}
         </div>
       </header>

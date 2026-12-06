@@ -13,3 +13,5 @@ The dashboard and list API share a query for owned and explicitly shared documen
 The Tiptap editor sends changed title and body fields to the document PATCH endpoint after 800 ms without input. Saves from one tab run in order. Failed requests retain local changes for retry. Leaving an input flushes pending edits, and the dashboard link waits for the save. Closing the tab attempts a final flush and requests a browser warning if edits are outstanding. Delivery during tab closure is best-effort, especially for large documents.
 
 The import route checks the session, file extension, size, title, and Word archive signature before conversion. It escapes plain text, parses Markdown with Marked, and converts Word documents with Mammoth. Only sanitized HTML and document metadata are stored.
+
+Export runs in the browser after the document has passed its existing access check. Turndown converts the current Tiptap HTML or read-only body to Markdown. The document title supplies the download filename. Export works independently of autosave.

@@ -66,3 +66,9 @@ Codex restyled the editor shell, grouped the existing formatting controls, and a
 Formatting states still use Tiptap's selection checks. The existing save and sharing handlers were retained.
 Lint, typecheck, and 23 tests passed. The production build passed with webpack after Turbopack's CSS worker could not bind a local port.
 Chrome screenshots at 1440, 1024, and 390 px confirmed the 16 px status gap, 8 px button spacing, 48 px bottom margin, and no horizontal page overflow.
+
+## Checkpoint 8 — Markdown export
+
+Codex added a Markdown download to the editable and read-only document views.
+Export reads the current editor body so a pending or failed save cannot leave recent edits out of the download.
+Typecheck, lint, and all 24 tests passed. Local Chrome downloads passed for Alice, Bob, and Carol, including a pending edit with the save request intercepted.
