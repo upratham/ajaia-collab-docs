@@ -19,14 +19,20 @@ export default function DocumentEditor({ id, initialTitle, html }: {
   const router = useRouter();
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<SaveStatus>("Saved");
+  const [saveError, setSaveError] = useState("");
   const [save] = useState(() => createAutosave(async (changes, leaving) => {
+    setSaveError("");
     const response = await fetch("/api/documents/" + id, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(changes),
       keepalive: leaving,
     });
-    if (!response.ok) throw new Error("Document update failed");
+    if (!response.ok) {
+      const error = await response.json();
+      setSaveError(error.error);
+      throw new Error(error.error);
+    }
   }, setStatus));
 
   const editor = useEditor({
@@ -72,6 +78,7 @@ export default function DocumentEditor({ id, initialTitle, html }: {
         <span role="status">{status}</span>
         {status === "Save failed" && <button onClick={() => save.flush()}>Retry save</button>}
       </div>
+      {status === "Save failed" && saveError && <p role="alert">{saveError}</p>}
       <input aria-label="Document title" className="my-6 w-full rounded border border-stone-300 bg-white px-3 py-2 text-3xl font-semibold"
         value={title} maxLength={200}
         onChange={event => { setTitle(event.target.value); save.change({ title: event.target.value }); }}

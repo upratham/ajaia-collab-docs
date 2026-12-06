@@ -3,7 +3,7 @@ import { z } from "zod";
 import { db } from "../db/client";
 import { documents, shares, users } from "../db/schema";
 
-export const titleSchema = z.string().trim().min(1).max(200);
+export const titleSchema = z.string().trim().min(1).max(200).refine(title => !title.includes("\0"));
 
 export const documentFields = {
   id: documents.id, owner_id: documents.ownerId, title: documents.title,

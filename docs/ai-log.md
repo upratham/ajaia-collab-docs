@@ -44,3 +44,10 @@ Added a dashboard file picker and an authenticated multipart route for plain tex
 Escaped plain text before sanitizing so text such as `<example>` survives import. Word conversion skips image data.
 Typecheck, lint, and all 15 tests passed. Route tests checked stored content and confirmed that rejected uploads created no rows in temporary SQLite.
 In Chrome, imported all three formats as Alice, edited each body, reloaded after autosave, and found each title on the dashboard. Checked the signed-out response and unsupported-file message, captured the import screenshot, and removed the verification documents.
+
+## Checkpoint 6 · Tests and hardening
+
+Added document route tests against temporary SQLite for session checks, invalid titles and JSON, permissions, sanitized edits, and share deletion.
+Rejected null characters in titles at the API boundary. Updated the editor to show the server’s reason for a failed save and added a dashboard link on the unavailable-document page.
+Typecheck, lint, and all 23 tests passed.
+In Chrome, Alice downgraded Carol while Carol’s document was open. The edit was rejected, the previous content stayed intact, and retry saved the pending edit after Alice restored access. Verified the edit after reload, the empty owned list, and dashboard navigation after revocation.
