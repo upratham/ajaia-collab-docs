@@ -59,3 +59,10 @@ Typecheck, lint, and all 23 Vitest tests passed. The local production build pass
 In Chrome against the production build with fresh SQLite data, verified all three demo logins, Bob’s owned and shared lists, Carol’s viewer mode, formatting after reload, and Alice granting Bob access.
 Migrated and seeded a dedicated Turso database. Vercel built and published the app with Turbopack. Chrome verified all three demo logins, sharing, formatted saves, and all three imports on the public URL.
 After a fresh production deployment, Bob could still read the formatted test document as a viewer. Removed the test document after checking it.
+
+### Editor page restyle
+
+Codex restyled the editor shell, grouped the existing formatting controls, and added a decorative bot icon.
+Formatting states still use Tiptap's selection checks. The existing save and sharing handlers were retained.
+Lint, typecheck, and 23 tests passed. The production build passed with webpack after Turbopack's CSS worker could not bind a local port.
+Chrome screenshots at 1440, 1024, and 390 px confirmed the 16 px status gap, 8 px button spacing, 48 px bottom margin, and no horizontal page overflow.

@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import "./editor.css";
 import Sharing from "./sharing";
 import DocumentEditor from "./editor";
 import Link from "next/link";
@@ -20,16 +21,18 @@ export default async function DocumentPage({ params }: PageProps<"/docs/[id]">) 
   }, { behavior: "deferred" });
   if (!result) notFound();
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      {canManage(result.role) && <Sharing id={id} />}
+    <main className="editor-shell">
       {canEdit(result.role) ? (
-        <DocumentEditor key={id} id={id} initialTitle={result.doc.title} html={result.doc.contentHtml} />
+        <DocumentEditor key={id} id={id} initialTitle={result.doc.title} html={result.doc.contentHtml}
+          sharing={canManage(result.role) && <Sharing id={id} />} />
       ) : (
         <>
-          <Link href="/" className="underline">Back to documents</Link>
-          <h1 className="mt-8 break-words text-3xl font-semibold">{result.doc.title}</h1>
-          <p className="mt-2">Read-only access</p>
-          <article className="document-body mt-6" dangerouslySetInnerHTML={{ __html: result.doc.contentHtml }} />
+          <header className="editor-header"><Link href="/" className="underline">Back to documents</Link></header>
+          <div className="editor-container">
+            <h1 className="editor-title break-words">{result.doc.title}</h1>
+            <p className="editor-status">Read-only access</p>
+            <article className="document-body editor-card viewer-content" dangerouslySetInnerHTML={{ __html: result.doc.contentHtml }} />
+          </div>
         </>
       )}
     </main>

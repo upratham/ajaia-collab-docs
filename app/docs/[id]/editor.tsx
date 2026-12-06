@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
@@ -13,8 +13,8 @@ const extensions = [
   Underline,
 ];
 
-export default function DocumentEditor({ id, initialTitle, html }: {
-  id: string; initialTitle: string; html: string;
+export default function DocumentEditor({ id, initialTitle, html, sharing }: {
+  id: string; initialTitle: string; html: string; sharing: ReactNode;
 }) {
   const router = useRouter();
   const [title, setTitle] = useState(initialTitle);
@@ -56,40 +56,59 @@ export default function DocumentEditor({ id, initialTitle, html }: {
     };
   }, [save]);
 
-  const buttons = editor ? [
-    { label: "Bold", active: editor.isActive("bold"), run: () => editor.chain().focus().toggleBold().run() },
-    { label: "Italic", active: editor.isActive("italic"), run: () => editor.chain().focus().toggleItalic().run() },
-    { label: "Underline", active: editor.isActive("underline"), run: () => editor.chain().focus().toggleUnderline().run() },
-    ...([1, 2, 3] as const).map(level => ({
-      label: "H" + level, active: editor.isActive("heading", { level }),
+  const groups = editor ? [
+    [
+      { label: "Bold", hint: "Bold (Ctrl+B / ⌘B)", active: editor.isActive("bold"), run: () => editor.chain().focus().toggleBold().run() },
+      { label: "Italic", hint: "Italic (Ctrl+I / ⌘I)", active: editor.isActive("italic"), run: () => editor.chain().focus().toggleItalic().run() },
+      { label: "Underline", hint: "Underline (Ctrl+U / ⌘U)", active: editor.isActive("underline"), run: () => editor.chain().focus().toggleUnderline().run() },
+    ],
+    ([1, 2, 3] as const).map(level => ({
+      label: "H" + level, hint: "Heading " + level, active: editor.isActive("heading", { level }),
       run: () => editor.chain().focus().toggleHeading({ level }).run(),
     })),
-    { label: "Bulleted list", active: editor.isActive("bulletList"), run: () => editor.chain().focus().toggleBulletList().run() },
-    { label: "Numbered list", active: editor.isActive("orderedList"), run: () => editor.chain().focus().toggleOrderedList().run() },
+    [
+      { label: "Bulleted list", hint: "Bulleted list", active: editor.isActive("bulletList"), run: () => editor.chain().focus().toggleBulletList().run() },
+      { label: "Numbered list", hint: "Numbered list", active: editor.isActive("orderedList"), run: () => editor.chain().focus().toggleOrderedList().run() },
+    ],
   ] : [];
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
+      <header className="editor-header">
         <Link href="/" className="underline" onNavigate={async event => {
           event.preventDefault();
           if (await save.flush()) { router.push("/"); router.refresh(); }
         }}>Back to documents</Link>
-        <span role="status">{status}</span>
-        {status === "Save failed" && <button onClick={() => save.flush()}>Retry save</button>}
+        <div className="editor-actions">
+          <span role="status" className="editor-status" data-status={status}>{status}</span>
+          {status === "Save failed" && <button onClick={() => save.flush()}>Retry save</button>}
+          {sharing}
+        </div>
+      </header>
+      <div className="editor-container">
+        {status === "Save failed" && saveError && <p role="alert">{saveError}</p>}
+        <input aria-label="Document title" className="editor-title"
+          value={title} maxLength={200}
+          onChange={event => { setTitle(event.target.value); save.change({ title: event.target.value }); }}
+          onBlur={() => { setTitle(title.trim()); void save.flush(); }} />
+        {!title.trim() && <p role="alert">Enter a document title to save.</p>}
+        <div role="group" aria-label="Formatting" className="editor-toolbar">
+          {groups.map(group => <div className="format-group" key={group[0].label}>
+            {group.map(button => <button key={button.label} type="button" aria-pressed={button.active}
+              aria-label={button.hint} title={button.hint}
+              onMouseDown={event => event.preventDefault()} onClick={button.run}>{button.label}</button>)}
+          </div>)}
+        </div>
+        <div className="editor-card">
+          <EditorContent editor={editor} className="document-body" />
+          <svg className="editor-bot" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M12 7V4m-2 0h4M3 12v4m18-4v4" />
+            <rect x="5.5" y="7.5" width="13" height="12" rx="4" />
+            <path d="M9 12v1m6-1v1m-5 3h4" />
+          </svg>
+        </div>
       </div>
-      {status === "Save failed" && saveError && <p role="alert">{saveError}</p>}
-      <input aria-label="Document title" className="my-6 w-full rounded border border-stone-300 bg-white px-3 py-2 text-3xl font-semibold"
-        value={title} maxLength={200}
-        onChange={event => { setTitle(event.target.value); save.change({ title: event.target.value }); }}
-        onBlur={() => { setTitle(title.trim()); void save.flush(); }} />
-      {!title.trim() && <p role="alert">Enter a document title to save.</p>}
-      <div role="group" aria-label="Formatting" className="flex flex-wrap gap-1 border-y py-2">
-        {buttons.map(button => <button key={button.label} type="button" aria-pressed={button.active}
-          className="rounded px-2 py-1 hover:bg-stone-200 aria-pressed:bg-stone-800 aria-pressed:text-white"
-          onMouseDown={event => event.preventDefault()} onClick={button.run}>{button.label}</button>)}
-      </div>
-      <EditorContent editor={editor} className="document-body mt-4 rounded border border-stone-300 bg-white" />
     </>
   );
 }

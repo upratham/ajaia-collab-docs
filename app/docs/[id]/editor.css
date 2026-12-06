@@ -1,0 +1,154 @@
+.editor-shell {
+  --page: #f6f7f9;
+  --paper: #fff;
+  --line: #e5e7eb;
+  --ink: #1f1f1f;
+  --muted: #606875;
+  --hover: #f3f4f6;
+  --focus: #3266ac;
+  --small: 8px;
+  --medium: 16px;
+  --gutter: 24px;
+  --control: 36px;
+  --header-height: calc(var(--control) + 2 * var(--medium));
+  --inset: 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.editor-header, .editor-actions, .editor-toolbar, .format-group, .editor-status {
+  display: flex;
+  align-items: center;
+}
+
+.editor-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  justify-content: space-between;
+  gap: var(--small);
+  min-height: var(--header-height);
+  padding: var(--medium) var(--gutter);
+  background: var(--paper);
+  box-shadow: 0 1px var(--line);
+}
+
+.editor-header a { font-size: 14px; text-underline-offset: 3px; }
+.editor-actions { gap: var(--medium); }
+.editor-status { gap: var(--small); color: var(--muted); font-size: 14px; }
+.editor-status[data-status]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.editor-status[data-status="Saved"]::before { background: #48816a; }
+
+.editor-share {
+  height: var(--control);
+  padding-inline: var(--medium);
+  border-radius: var(--small);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.editor-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--medium);
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: var(--gutter) var(--gutter) 48px;
+}
+
+.editor-title {
+  width: 100%;
+  padding: 4px 0;
+  border: 1px solid transparent;
+  border-radius: var(--small);
+  font-size: clamp(24px, 3vw, 28px);
+  font-weight: 700;
+}
+.editor-title:focus { outline: none; border-color: var(--focus); }
+
+.editor-toolbar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 2;
+  flex-wrap: wrap;
+  gap: var(--small) var(--medium);
+  padding: var(--small) 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.format-group { gap: var(--small); }
+.format-group + .format-group::before {
+  content: "";
+  width: 1px;
+  height: 24px;
+  margin-right: var(--small);
+  background: var(--line);
+}
+.format-group button {
+  min-width: 40px;
+  height: var(--control);
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--small);
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+}
+.format-group button:hover { background: var(--hover); }
+.format-group button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.editor-shell :is(button, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.editor-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 16rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 2px 8px rgb(31 31 31 / 5%);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.editor-card .document-body { display: flex; flex: 1; flex-direction: column; }
+.editor-card .tiptap, .viewer-content {
+  flex: 1;
+  padding: var(--inset);
+  padding-bottom: calc(var(--inset) + var(--control));
+}
+.editor-card .tiptap:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: inherit; }
+.editor-bot {
+  position: absolute;
+  bottom: var(--medium);
+  right: var(--medium);
+  width: var(--control);
+  padding: var(--small);
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .editor-shell { --gutter: 16px; --inset: 32px; }
+}
+@media (max-width: 767px) {
+  .editor-shell { --control: 44px; --inset: 20px; --header-height: 108px; }
+  .editor-header { align-items: flex-start; flex-direction: column; }
+  .editor-actions { align-self: flex-end; }
+  .format-group button { min-width: var(--control); }
+  .format-group + .format-group::before { display: none; }
+}

@@ -45,7 +45,7 @@ export default function Sharing({ id }: { id: string }) {
   }
 
   return <>
-    <button className="float-right rounded bg-stone-900 px-4 py-1.5 text-white" disabled={busy} onClick={() => {
+    <button className="editor-share" disabled={busy} onClick={() => {
       setPeople(null);
       dialog.current?.showModal();
       void update(path);
