@@ -1,6 +1,8 @@
 # ajaia-collab-docs
 A lightweight, full-stack document editor for creating, formatting, importing, and sharing documents with teammates. Built for Ajaia’s AI-Native Full Stack Developer Assessment.
 
+Open the [live demo](https://ajaia-collab-docs-seven.vercel.app). Sign in with any of the demo accounts below.
+
 ## Local setup
 
 Use Node.js 24 LTS and npm. From the repository root, run:
@@ -31,4 +33,22 @@ Run `npm run typecheck`, `npm run lint`, and `npm test`. The seed test migrates 
 
 ## Demo sharing
 
-Sign in as Alice, open a new document, and select **Share**. Enter `bob@example.com`, choose **Editor**, and select **Grant access**. In a private browser window, sign in as Bob and open the document under **Shared with me**. In Alice’s window, change Bob to **Viewer** and refresh Bob’s page to see the read-only view. Choose **Remove** in Alice’s share dialog to revoke access.
+For a quick demo, sign in as Bob and open **Project brief** under **Shared with me** to see editor access. Sign in as Carol in a separate session and open **Team handbook** to see viewer access.
+
+To grant access, sign in as Alice, open a new document, and select **Share**. Enter `bob@example.com`, choose **Editor**, and select **Grant access**. In a private browser window, sign in as Bob and open the document under **Shared with me**. In Alice’s window, change Bob to **Viewer** and refresh Bob’s page to see the read-only view. Choose **Remove** in Alice’s share dialog to revoke access.
+
+## Deployment
+
+The production setup uses Vercel for the Next.js app and Turso for a persistent libSQL database. Create a dedicated libSQL database for the demo. Set `DATABASE_URL`, `DATABASE_AUTH_TOKEN`, and a random `SESSION_SECRET` in the Vercel production environment. Use the same database URL and token in your shell for the one-time migration and seed.
+
+```sh
+npm run db:migrate
+npm run db:seed
+vercel deploy --prod
+```
+
+See the [Turso quickstart](https://github.com/tursodatabase/turso-docs/blob/main/quickstart.mdx) and [Vercel deployment guide](https://vercel.com/docs/projects/deploy-from-cli).
+
+## Scope and next steps
+
+The editor supports document CRUD, rich text, file import, and sharing with editor and viewer roles. Concurrent saves use last-write-wins. Live coediting, comments, and revision history are outside the assessment scope. With another 2–4 hours, I would add Markdown export and a browser smoke test for the deployed sharing and import flows.

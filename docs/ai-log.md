@@ -51,3 +51,11 @@ Added document route tests against temporary SQLite for session checks, invalid 
 Rejected null characters in titles at the API boundary. Updated the editor to show the server’s reason for a failed save and added a dashboard link on the unavailable-document page.
 Typecheck, lint, and all 23 tests passed.
 In Chrome, Alice downgraded Carol while Carol’s document was open. The edit was rejected, the previous content stayed intact, and retry saved the pending edit after Alice restored access. Verified the edit after reload, the empty owned list, and dashboard navigation after revocation.
+
+## Checkpoint 7 · Deploy and docs
+
+Wrote the submission and AI workflow notes, updated the deployment instructions, and captured five screenshots from the local production build.
+Typecheck, lint, and all 23 Vitest tests passed. The local production build passed with Webpack after Turbopack could not bind its CSS worker port.
+In Chrome against the production build with fresh SQLite data, verified all three demo logins, Bob’s owned and shared lists, Carol’s viewer mode, formatting after reload, and Alice granting Bob access.
+Migrated and seeded a dedicated Turso database. Vercel built and published the app with Turbopack. Chrome verified all three demo logins, sharing, formatted saves, and all three imports on the public URL.
+After a fresh production deployment, Bob could still read the formatted test document as a viewer. Removed the test document after checking it.
